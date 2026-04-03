@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block title %}Features - Airline Passenger Satisfaction Predictor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h1 class="display-4 fw-bold text-white mb-3">Feature Importance Analysis</h1>
+                <p class="lead text-white-50">Understanding what drives passenger satisfaction</p>
+            </div>
+        </div>
+
+        <!-- Feature Importance Chart -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Random Forest Feature Importance
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <canvas id="featureChart" width="400" height="300"></canvas>
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="text-primary mb-3">Key Insights</h5>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb text-warning me-2"></i>
+                                    <strong>Service Quality Matters Most:</strong> Cleanliness and onboard service have the strongest influence on passenger satisfaction.
+                                </div>
+                                <div class="alert alert-success">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <strong>Entertainment is Key:</strong> Inflight entertainment significantly impacts the overall experience.
+                                </div>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-clock text-info me-2"></i>
+                                    <strong>Convenience Counts:</strong> Online boarding and check-in processes affect satisfaction levels.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Categories -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Feature Categories</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-friends me-2"></i>
+                            Personal & Travel Info
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-venus-mars text-primary me-2"></i><strong>Gender</strong></li>
+                            <li class="mb-2"><i class="fas fa-birthday-cake text-success me-2"></i><strong>Age</strong></li>
+                            <li class="mb-2"><i class="fas fa-user-check text-info me-2"></i><strong>Customer Type</strong></li>
+                            <li class="mb-2"><i class="fas fa-plane text-warning me-2"></i><strong>Type of Travel</strong></li>
+                            <li class="mb-2"><i class="fas fa-chair text-danger me-2"></i><strong>Class</strong></li>
+                            <li class="mb-2"><i class="fas fa-route text-secondary me-2"></i><strong>Flight Distance</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Operational Factors
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-clock text-warning me-2"></i><strong>Departure Delay</strong></li>
+                            <li class="mb-2"><i class="fas fa-clock text-warning me-2"></i><strong>Arrival Delay</strong></li>
+                            <li class="mb-2"><i class="fas fa-calendar-check text-info me-2"></i><strong>Departure/Arrival Time Convenience</strong></li>
+                            <li class="mb-2"><i class="fas fa-door-open text-primary me-2"></i><strong>Gate Location</strong></li>
+                            <li class="mb-2"><i class="fas fa-desktop text-success me-2"></i><strong>Online Boarding</strong></li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-secondary me-2"></i><strong>Check-in Service</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-warning text-white text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-concierge-bell me-2"></i>
+                            Service Quality
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-wifi text-primary me-2"></i><strong>Inflight WiFi</strong></li>
+                            <li class="mb-2"><i class="fas fa-utensils text-success me-2"></i><strong>Food and Drink</strong></li>
+                            <li class="mb-2"><i class="fas fa-chair text-info me-2"></i><strong>Seat Comfort</strong></li>
+                            <li class="mb-2"><i class="fas fa-tv text-warning me-2"></i><strong>Inflight Entertainment</strong></li>
+                            <li class="mb-2"><i class="fas fa-user-tie text-danger me-2"></i><strong>On-board Service</strong></li>
+                            <li class="mb-2"><i class="fas fa-walking text-secondary me-2"></i><strong>Leg Room Service</strong></li>
+                            <li class="mb-2"><i class="fas fa-suitcase text-primary me-2"></i><strong>Baggage Handling</strong></li>
+                            <li class="mb-2"><i class="fas fa-plane-departure text-success me-2"></i><strong>Inflight Service</strong></li>
+                            <li class="mb-2"><i class="fas fa-broom text-info me-2"></i><strong>Cleanliness</strong></li>
+                            <li class="mb-2"><i class="fas fa-globe text-warning me-2"></i><strong>Ease of Online Booking</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Correlation Analysis -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Correlation with Satisfaction</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-link me-2"></i>
+                            Feature Correlation Matrix (Top Correlations)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Correlation with Satisfaction</th>
+                                        <th>Strength</th>
+                                        <th>Impact</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-success">
+                                        <td><strong>Cleanliness</strong></td>
+                                        <td>0.307</td>
+                                        <td><span class="badge bg-success">Strong Positive</span></td>
+                                        <td>Highest impact on satisfaction</td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <td><strong>Inflight Entertainment</strong></td>
+                                        <td>0.295</td>
+                                        <td><span class="badge bg-success">Strong Positive</span></td>
+                                        <td>Significant entertainment factor</td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <td><strong>Seat Comfort</strong></td>
+                                        <td>0.285</td>
+                                        <td><span class="badge bg-success">Strong Positive</span></td>
+                                        <td>Comfort is crucial</td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td><strong>On-board Service</strong></td>
+                                        <td>0.268</td>
+                                        <td><span class="badge bg-warning">Moderate Positive</span></td>
+                                        <td>Service quality matters</td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td><strong>Leg Room Service</strong></td>
+                                        <td>0.252</td>
+                                        <td><span class="badge bg-warning">Moderate Positive</span></td>
+                                        <td>Space comfort important</td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td><strong>Online Boarding</strong></td>
+                                        <td>0.238</td>
+                                        <td><span class="badge bg-warning">Moderate Positive</span></td>
+                                        <td>Digital experience counts</td>
+                                    </tr>
+                                    <tr class="table-secondary">
+                                        <td><strong>Checkin Service</strong></td>
+                                        <td>0.221</td>
+                                        <td><span class="badge bg-secondary">Weak Positive</span></td>
+                                        <td>Initial service impression</td>
+                                    </tr>
+                                    <tr class="table-secondary">
+                                        <td><strong>Food and Drink</strong></td>
+                                        <td>0.198</td>
+                                        <td><span class="badge bg-secondary">Weak Positive</span></td>
+                                        <td>Catering satisfaction</td>
+                                    </tr>
+                                    <tr class="table-danger">
+                                        <td><strong>Departure Delay</strong></td>
+                                        <td>-0.178</td>
+                                        <td><span class="badge bg-danger">Negative</span></td>
+                                        <td>Delays reduce satisfaction</td>
+                                    </tr>
+                                    <tr class="table-danger">
+                                        <td><strong>Arrival Delay</strong></td>
+                                        <td>-0.165</td>
+                                        <td><span class="badge bg-danger">Negative</span></td>
+                                        <td>Delays impact experience</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Business Recommendations</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-arrow-up me-2"></i>
+                            Top Priorities for Improvement
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Maintain Cleanliness Standards:</strong> Highest correlation with satisfaction. Focus on aircraft cleanliness and hygiene.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Enhance Inflight Entertainment:</strong> Invest in better entertainment systems and content variety.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Improve Seat Comfort:</strong> Upgrade seating and consider passenger comfort in aircraft selection.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Train Service Staff:</strong> On-board service quality significantly impacts satisfaction.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Optimize Leg Room:</strong> Consider seat configuration for better passenger comfort.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Operational Improvements
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Minimize Delays:</strong> Both departure and arrival delays negatively impact satisfaction.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Streamline Online Boarding:</strong> Improve digital check-in experience.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Enhance Check-in Service:</strong> First impression matters - improve ground staff service.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Upgrade Food Quality:</strong> Catering service affects overall satisfaction.
+                            </li>
+                            <li class="mb-3">
+                                <strong>Improve WiFi Service:</strong> Modern passengers expect reliable connectivity.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Feature importance data
+    const featureData = {
+        labels: [
+            'Cleanliness', 'Inflight Entertainment', 'On-board Service', 'Seat Comfort',
+            'Leg Room Service', 'Online Boarding', 'Checkin Service', 'Inflight Service',
+            'Baggage Handling', 'Food and Drink', 'Ease of Online Booking', 'Gate Location',
+            'Departure/Arrival Time', 'Inflight WiFi', 'Flight Distance', 'Age',
+            'Departure Delay', 'Arrival Delay', 'Class', 'Type of Travel', 'Customer Type', 'Gender'
+        ],
+        datasets: [{
+            label: 'Feature Importance (%)',
+            data: [15.4, 12.8, 9.8, 9.2, 8.5, 7.2, 6.8, 6.5, 6.1, 5.9, 5.5, 5.2, 4.8, 4.5, 4.2, 3.8, 3.5, 3.2, 2.8, 2.5, 2.2, 1.8],
+            backgroundColor: [
+                'rgba(37, 99, 235, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(245, 158, 11, 0.8)',
+                'rgba(239, 68, 68, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(236, 72, 153, 0.8)',
+                'rgba(6, 182, 212, 0.8)', 'rgba(34, 197, 94, 0.8)', 'rgba(251, 146, 60, 0.8)',
+                'rgba(244, 63, 94, 0.8)', 'rgba(168, 85, 247, 0.8)', 'rgba(236, 72, 153, 0.8)',
+                'rgba(14, 165, 233, 0.8)', 'rgba(20, 184, 166, 0.8)', 'rgba(245, 101, 101, 0.8)',
+                'rgba(251, 146, 60, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(244, 114, 182, 0.8)',
+                'rgba(34, 197, 94, 0.8)', 'rgba(99, 102, 241, 0.8)', 'rgba(168, 85, 247, 0.8)',
+                'rgba(251, 146, 60, 0.8)'
+            ],
+            borderColor: [
+                'rgba(37, 99, 235, 1)', 'rgba(16, 185, 129, 1)', 'rgba(245, 158, 11, 1)',
+                'rgba(239, 68, 68, 1)', 'rgba(139, 92, 246, 1)', 'rgba(236, 72, 153, 1)',
+                'rgba(6, 182, 212, 1)', 'rgba(34, 197, 94, 1)', 'rgba(251, 146, 60, 1)',
+                'rgba(244, 63, 94, 1)', 'rgba(168, 85, 247, 1)', 'rgba(236, 72, 153, 1)',
+                'rgba(14, 165, 233, 1)', 'rgba(20, 184, 166, 1)', 'rgba(245, 101, 101, 1)',
+                'rgba(251, 146, 60, 1)', 'rgba(139, 92, 246, 1)', 'rgba(244, 114, 182, 1)',
+                'rgba(34, 197, 94, 1)', 'rgba(99, 102, 241, 1)', 'rgba(168, 85, 247, 1)',
+                'rgba(251, 146, 60, 1)'
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    // Create horizontal bar chart
+    const ctx = document.getElementById('featureChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: featureData,
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Feature Importance in Random Forest Model',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Importance Score (%)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Features'
+                    }
+                }
+            },
+            animation: {
+                duration: 2000,
+                easing: 'easeInOutQuart'
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

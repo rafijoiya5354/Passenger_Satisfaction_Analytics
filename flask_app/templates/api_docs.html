@@ -1,0 +1,596 @@
+{% extends "base.html" %}
+
+{% block title %}API Documentation - Airline Passenger Satisfaction Predictor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h1 class="display-4 fw-bold text-white mb-3">API Documentation</h1>
+                <p class="lead text-white-50">Integrate passenger satisfaction prediction into your applications</p>
+            </div>
+        </div>
+
+        <!-- API Overview -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-code me-2"></i>
+                            API Overview
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            Our REST API allows you to integrate passenger satisfaction prediction into your applications.
+                            The API accepts passenger survey data and returns satisfaction predictions with confidence scores.
+                        </p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-success">Features</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success me-2"></i>Real-time predictions</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Confidence scores</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Feature importance</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>JSON responses</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-info">Technical Specs</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-server text-info me-2"></i>REST API</li>
+                                    <li><i class="fas fa-exchange-alt text-info me-2"></i>JSON format</li>
+                                    <li><i class="fas fa-shield-alt text-info me-2"></i>Input validation</li>
+                                    <li><i class="fas fa-clock text-info me-2"></i>Fast response</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Endpoint -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-plug me-2"></i>
+                            Prediction Endpoint
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>POST /api/predict</h5>
+                                <p class="text-muted">Submit passenger survey data to get satisfaction prediction</p>
+
+                                <h6 class="mt-4">Request Headers</h6>
+                                <pre class="bg-light p-3 rounded"><code>Content-Type: application/json</code></pre>
+
+                                <h6 class="mt-4">Request Body</h6>
+                                <pre class="bg-light p-3 rounded"><code>{
+  "Gender": "Female",
+  "Age": 35,
+  "Customer Type": "Loyal Customer",
+  "Type of Travel": "Business travel",
+  "Class": "Business",
+  "Flight Distance": 2500,
+  "Inflight wifi service": 4,
+  "Departure/Arrival time convenient": 4,
+  "Ease of Online booking": 5,
+  "Gate location": 4,
+  "Food and drink": 4,
+  "Online boarding": 5,
+  "Seat comfort": 4,
+  "Inflight entertainment": 4,
+  "On-board service": 5,
+  "Leg room service": 4,
+  "Baggage handling": 4,
+  "Checkin service": 5,
+  "Inflight service": 4,
+  "Cleanliness": 5,
+  "Departure Delay in Minutes": 15,
+  "Arrival Delay in Minutes": 10
+}</code></pre>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Response (200 OK)</h6>
+                                <pre class="bg-light p-3 rounded"><code>{
+  "prediction": "Satisfied",
+  "confidence": 0.96,
+  "probabilities": {
+    "dissatisfied": 0.04,
+    "satisfied": 0.96
+  },
+  "key_drivers": [
+    {
+      "feature": "Cleanliness",
+      "importance": 0.154
+    },
+    {
+      "feature": "Inflight entertainment",
+      "importance": 0.128
+    }
+  ]
+}</code></pre>
+
+                                <h6 class="mt-3 text-danger">Error Response (400)</h6>
+                                <pre class="bg-light p-3 rounded"><code>{
+  "error": "Validation failed",
+  "details": [
+    "Age must be between 1 and 80"
+  ]
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Parameters -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Input Parameters</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user me-2"></i>
+                            Personal Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Values</th>
+                                    <th>Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Gender</td>
+                                    <td>string</td>
+                                    <td>"Male", "Female"</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Age</td>
+                                    <td>integer</td>
+                                    <td>1-80</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Type</td>
+                                    <td>string</td>
+                                    <td>"Loyal Customer", "disloyal Customer"</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plane me-2"></i>
+                            Travel Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Values</th>
+                                    <th>Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Type of Travel</td>
+                                    <td>string</td>
+                                    <td>"Business travel", "Personal Travel"</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Class</td>
+                                    <td>string</td>
+                                    <td>"Business", "Economy", "First Class"</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Flight Distance</td>
+                                    <td>integer</td>
+                                    <td>0-5000 km</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>
+                            Operational Factors
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Values</th>
+                                    <th>Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Departure Delay in Minutes</td>
+                                    <td>integer</td>
+                                    <td>-200 to 1600</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Arrival Delay in Minutes</td>
+                                    <td>integer</td>
+                                    <td>0 to 1600</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Departure/Arrival time convenient</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Gate location</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-concierge-bell me-2"></i>
+                            Service Ratings (1-5 scale)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Values</th>
+                                    <th>Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Inflight wifi service</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Ease of Online booking</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Food and drink</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Online boarding</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Seat comfort</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Inflight entertainment</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>On-board service</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Leg room service</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Baggage handling</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Checkin service</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Inflight service</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Cleanliness</td>
+                                    <td>integer</td>
+                                    <td>1-5</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Code Examples</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fab fa-python me-2"></i>
+                            Python Example
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-light p-3 rounded"><code>import requests
+import json
+
+url = "http://localhost:5000/api/predict"
+headers = {"Content-Type": "application/json"}
+
+data = {
+    "Gender": "Female",
+    "Age": 35,
+    "Customer Type": "Loyal Customer",
+    "Type of Travel": "Business travel",
+    "Class": "Business",
+    "Flight Distance": 2500,
+    "Inflight wifi service": 4,
+    "Departure/Arrival time convenient": 4,
+    "Ease of Online booking": 5,
+    "Gate location": 4,
+    "Food and drink": 4,
+    "Online boarding": 5,
+    "Seat comfort": 4,
+    "Inflight entertainment": 4,
+    "On-board service": 5,
+    "Leg room service": 4,
+    "Baggage handling": 4,
+    "Checkin service": 5,
+    "Inflight service": 4,
+    "Cleanliness": 5,
+    "Departure Delay in Minutes": 15,
+    "Arrival Delay in Minutes": 10
+}
+
+response = requests.post(url, headers=headers, data=json.dumps(data))
+result = response.json()
+
+print(f"Prediction: {result['prediction']}")
+print(f"Confidence: {result['confidence']:.2%}")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fab fa-js me-2"></i>
+                            JavaScript Example
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-light p-3 rounded"><code>const data = {
+    "Gender": "Female",
+    "Age": 35,
+    "Customer Type": "Loyal Customer",
+    "Type of Travel": "Business travel",
+    "Class": "Business",
+    "Flight Distance": 2500,
+    "Inflight wifi service": 4,
+    "Departure/Arrival time convenient": 4,
+    "Ease of Online booking": 5,
+    "Gate location": 4,
+    "Food and drink": 4,
+    "Online boarding": 5,
+    "Seat comfort": 4,
+    "Inflight entertainment": 4,
+    "On-board service": 5,
+    "Leg room service": 4,
+    "Baggage handling": 4,
+    "Checkin service": 5,
+    "Inflight service": 4,
+    "Cleanliness": 5,
+    "Departure Delay in Minutes": 15,
+    "Arrival Delay in Minutes": 10
+};
+
+fetch('/api/predict', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+})
+.then(response => response.json())
+.then(result => {
+    console.log('Prediction:', result.prediction);
+    console.log('Confidence:', (result.confidence * 100) + '%');
+})
+.catch(error => console.error('Error:', error));</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rate Limiting -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            Rate Limiting & Best Practices
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-warning">Rate Limits</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-clock text-warning me-2"></i>100 requests per minute</li>
+                                    <li><i class="fas fa-clock text-warning me-2"></i>1000 requests per hour</li>
+                                    <li><i class="fas fa-ban text-danger me-2"></i>Excessive requests blocked</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-info">Best Practices</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success me-2"></i>Validate input before sending</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Handle errors gracefully</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Cache results when possible</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Use HTTPS in production</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-flask me-2"></i>
+                            Test the API
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">Try the API with sample data:</p>
+                        <button class="btn btn-primary" onclick="testAPI()">
+                            <i class="fas fa-play me-2"></i>Test API with Sample Data
+                        </button>
+                        <div id="apiResult" class="mt-3" style="display: none;">
+                            <h6>Response:</h6>
+                            <pre id="apiResponse" class="bg-light p-3 rounded"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function testAPI() {
+    const sampleData = {
+        "Gender": "Female",
+        "Age": 35,
+        "Customer Type": "Loyal Customer",
+        "Type of Travel": "Business travel",
+        "Class": "Business",
+        "Flight Distance": 2500,
+        "Inflight wifi service": 4,
+        "Departure/Arrival time convenient": 4,
+        "Ease of Online booking": 5,
+        "Gate location": 4,
+        "Food and drink": 4,
+        "Online boarding": 5,
+        "Seat comfort": 4,
+        "Inflight entertainment": 4,
+        "On-board service": 5,
+        "Leg room service": 4,
+        "Baggage handling": 4,
+        "Checkin service": 5,
+        "Inflight service": 4,
+        "Cleanliness": 5,
+        "Departure Delay in Minutes": 15,
+        "Arrival Delay in Minutes": 10
+    };
+
+    fetch('/api/predict', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(sampleData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('apiResponse').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('apiResult').style.display = 'block';
+    })
+    .catch(error => {
+        document.getElementById('apiResponse').textContent = 'Error: ' + error.message;
+        document.getElementById('apiResult').style.display = 'block';
+    });
+}
+</script>
+{% endblock %}

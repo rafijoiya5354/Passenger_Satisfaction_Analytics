@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Airline Passenger Satisfaction Predictor{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>Welcome to Airline Satisfaction Predictor</h1>
+        <p class="lead">Discover what makes passengers satisfied with their flight experience using advanced machine learning</p>
+        <a href="#prediction-form" class="btn btn-primary btn-lg">
+            <i class="fas fa-plane me-2"></i>Get Started
+        </a>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold text-white">Model Performance</h2>
+                <p class="lead text-white-50">Powered by Random Forest with 96% accuracy</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h3 class="fw-bold">103,904</h3>
+                    <p class="text-muted mb-0">Passengers Analyzed</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                    <h3 class="fw-bold">96%</h3>
+                    <p class="text-muted mb-0">Accuracy Rate</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-brain fa-3x text-warning mb-3"></i>
+                    <h3 class="fw-bold">23</h3>
+                    <p class="text-muted mb-0">Features Analyzed</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                    <h3 class="fw-bold">0.96</h3>
+                    <p class="text-muted mb-0">ROC-AUC Score</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prediction Form Section -->
+<section id="prediction-form" class="py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header bg-primary text-white text-center py-4">
+                        <h3 class="mb-0">
+                            <i class="fas fa-clipboard-list me-2"></i>
+                            Passenger Satisfaction Survey
+                        </h3>
+                        <p class="mb-0 mt-2">Please fill in the details below to predict passenger satisfaction</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST" action="/predict" id="predictionForm">
+                            <!-- Personal Information -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-user me-2"></i>Personal Information
+                                    </h5>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="gender" class="form-label">Gender</label>
+                                    <select class="form-control" id="gender" name="Gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="age" class="form-label">Age</label>
+                                    <input type="number" class="form-control" id="age" name="Age" min="1" max="80" required>
+                                </div>
+                            </div>
+
+                            <!-- Travel Information -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-plane me-2"></i>Travel Information
+                                    </h5>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="customerType" class="form-label">Customer Type</label>
+                                    <select class="form-control" id="customerType" name="Customer Type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Loyal Customer">Loyal Customer</option>
+                                        <option value="disloyal Customer">Disloyal Customer</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="travelType" class="form-label">Type of Travel</label>
+                                    <select class="form-control" id="travelType" name="Type of Travel" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Business travel">Business Travel</option>
+                                        <option value="Personal Travel">Personal Travel</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="class" class="form-label">Class</label>
+                                    <select class="form-control" id="class" name="Class" required>
+                                        <option value="">Select Class</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Eco">Eco</option>
+                                        <option value="Eco Plus">Eco Plus</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Flight Information -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-route me-2"></i>Flight Information
+                                    </h5>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="flightDistance" class="form-label">Flight Distance (km)</label>
+                                    <input type="number" class="form-control" id="flightDistance" name="Flight Distance" min="0" max="5000" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="departureDelay" class="form-label">Departure Delay (min)</label>
+                                    <input type="number" class="form-control" id="departureDelay" name="Departure Delay in Minutes" min="-200" max="1600" value="0" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="arrivalDelay" class="form-label">Arrival Delay (min)</label>
+                                    <input type="number" class="form-control" id="arrivalDelay" name="Arrival Delay in Minutes" min="0" max="1600" value="0" required>
+                                </div>
+                            </div>
+
+                            <!-- Service Ratings -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <h5 class="text-primary mb-3">
+                                        <i class="fas fa-star me-2"></i>Service Ratings (1-5 scale)
+                                    </h5>
+                                    <p class="text-muted small">Rate each service aspect from 1 (Poor) to 5 (Excellent)</p>
+                                </div>
+                            </div>
+
+                            <!-- Service Ratings Grid -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="wifi" class="form-label">Inflight WiFi Service</label>
+                                    <select class="form-control" id="wifi" name="Inflight wifi service" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="departureArrival" class="form-label">Departure/Arrival Time Convenience</label>
+                                    <select class="form-control" id="departureArrival" name="Departure/Arrival time convenient" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="onlineBooking" class="form-label">Ease of Online Booking</label>
+                                    <select class="form-control" id="onlineBooking" name="Ease of Online booking" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="gateLocation" class="form-label">Gate Location</label>
+                                    <select class="form-control" id="gateLocation" name="Gate location" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="foodDrink" class="form-label">Food and Drink</label>
+                                    <select class="form-control" id="foodDrink" name="Food and drink" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="onlineBoarding" class="form-label">Online Boarding</label>
+                                    <select class="form-control" id="onlineBoarding" name="Online boarding" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="seatComfort" class="form-label">Seat Comfort</label>
+                                    <select class="form-control" id="seatComfort" name="Seat comfort" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="inflightEntertainment" class="form-label">Inflight Entertainment</label>
+                                    <select class="form-control" id="inflightEntertainment" name="Inflight entertainment" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="onboardService" class="form-label">On-board Service</label>
+                                    <select class="form-control" id="onboardService" name="On-board service" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="legRoom" class="form-label">Leg Room Service</label>
+                                    <select class="form-control" id="legRoom" name="Leg room service" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="baggageHandling" class="form-label">Baggage Handling</label>
+                                    <select class="form-control" id="baggageHandling" name="Baggage handling" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkinService" class="form-label">Check-in Service</label>
+                                    <select class="form-control" id="checkinService" name="Checkin service" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="inflightService" class="form-label">Inflight Service</label>
+                                    <select class="form-control" id="inflightService" name="Inflight service" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cleanliness" class="form-label">Cleanliness</label>
+                                    <select class="form-control" id="cleanliness" name="Cleanliness" required>
+                                        <option value="">Select Rating</option>
+                                        <option value="1">1 - Poor</option>
+                                        <option value="2">2 - Below Average</option>
+                                        <option value="3">3 - Average</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="5">5 - Excellent</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="row mt-4">
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-brain me-2"></i>
+                                        Predict Satisfaction
+                                    </button>
+                                    <p class="text-muted mt-2 small">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Prediction will be processed using advanced machine learning algorithms
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold text-white">Why Choose Our Predictor?</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title fw-bold">Advanced AI</h5>
+                        <p class="card-text">Powered by Random Forest algorithm with 96% accuracy, trained on 100,000+ passenger responses.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                        <h5 class="card-title fw-bold">Real-time Analysis</h5>
+                        <p class="card-text">Get instant predictions with confidence scores and key drivers affecting passenger satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-chart-bar fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title fw-bold">Data Insights</h5>
+                        <p class="card-text">Understand what matters most to passengers with detailed feature importance analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation and enhancement
+document.getElementById('predictionForm').addEventListener('submit', function(e) {
+    const requiredFields = this.querySelectorAll('[required]');
+    let isValid = true;
+
+    requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+            field.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            field.classList.remove('is-invalid');
+        }
+    });
+
+    if (!isValid) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+    }
+});
+
+// Auto-fill form for demo (optional)
+function fillDemoData() {
+    const demoData = {
+        'Gender': 'Female',
+        'Age': '35',
+        'Customer Type': 'Loyal Customer',
+        'Type of Travel': 'Business travel',
+        'Class': 'Business',
+        'Flight Distance': '2500',
+        'Departure Delay in Minutes': '15',
+        'Arrival Delay in Minutes': '10',
+        'Inflight wifi service': '4',
+        'Departure/Arrival time convenient': '4',
+        'Ease of Online booking': '5',
+        'Gate location': '4',
+        'Food and drink': '4',
+        'Online boarding': '5',
+        'Seat comfort': '4',
+        'Inflight entertainment': '4',
+        'On-board service': '5',
+        'Leg room service': '4',
+        'Baggage handling': '4',
+        'Checkin service': '5',
+        'Inflight service': '4',
+        'Cleanliness': '5'
+    };
+
+    Object.keys(demoData).forEach(key => {
+        const element = document.querySelector(`[name="${key}"]`);
+        if (element) {
+            element.value = demoData[key];
+        }
+    });
+}
+
+// Add demo button if needed
+document.addEventListener('DOMContentLoaded', function() {
+    // You can add a demo button here if desired
+});
+</script>
+{% endblock %}

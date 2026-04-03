@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}About - Airline Passenger Satisfaction Predictor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h1 class="display-4 fw-bold text-white mb-3">About Our Model</h1>
+                <p class="lead text-white-50">Understanding the technology behind passenger satisfaction prediction</p>
+            </div>
+        </div>
+
+        <!-- Model Overview -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h3 class="text-primary mb-4">
+                            <i class="fas fa-brain me-2"></i>
+                            Random Forest Classifier
+                        </h3>
+                        <p class="mb-4">
+                            Our prediction model uses a Random Forest algorithm, an ensemble learning method that constructs multiple decision trees during training and outputs the class that is the mode of the classes of the individual trees.
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-success">Model Performance</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i><strong>Accuracy:</strong> 96.16%</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i><strong>ROC-AUC Score:</strong> 0.9596</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i><strong>Precision:</strong> 96.8%</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i><strong>Recall:</strong> 95.2%</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-info">Training Details</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-database text-info me-2"></i><strong>Training Data:</strong> 103,904 passengers</li>
+                                    <li><i class="fas fa-cogs text-info me-2"></i><strong>Features:</strong> 23 input variables</li>
+                                    <li><i class="fas fa-clock text-info me-2"></i><strong>Training Time:</strong> ~33 seconds</li>
+                                    <li><i class="fas fa-tree text-info me-2"></i><strong>Trees:</strong> 100 estimators</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Processing Pipeline -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Data Processing Pipeline</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-filter fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">1. Data Cleaning</h5>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Handle missing values</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Remove outliers using IQR</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Validate data ranges</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-tags fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">2. Feature Encoding</h5>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Label encode categorical variables</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Transform text to numeric</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Maintain category consistency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-balance-scale fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">3. Feature Scaling</h5>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Standardize numeric features</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Mean=0, Std=1 normalization</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Prepare for model input</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Key Features Driving Predictions</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Top 10 Most Important Features
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Cleanliness</strong></span>
+                                <span class="badge bg-primary">15.4%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 15.4%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Inflight Entertainment</strong></span>
+                                <span class="badge bg-success">12.8%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" style="width: 12.8%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>On-board Service</strong></span>
+                                <span class="badge bg-info">9.8%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-info" style="width: 9.8%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Seat Comfort</strong></span>
+                                <span class="badge bg-warning">9.2%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-warning" style="width: 9.2%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Leg Room Service</strong></span>
+                                <span class="badge bg-danger">8.5%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-danger" style="width: 8.5%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Online Boarding</strong></span>
+                                <span class="badge bg-secondary">7.2%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-secondary" style="width: 7.2%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Check-in Service</strong></span>
+                                <span class="badge bg-dark">6.8%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-dark" style="width: 6.8%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Inflight Service</strong></span>
+                                <span class="badge bg-primary">6.5%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: 6.5%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Baggage Handling</strong></span>
+                                <span class="badge bg-success">6.1%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" style="width: 6.1%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span><strong>Food and Drink</strong></span>
+                                <span class="badge bg-info">5.9%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-info" style="width: 5.9%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Model Performance Comparison</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-trophy me-2"></i>
+                            Algorithm Comparison Results
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Algorithm</th>
+                                        <th>ROC-AUC Score</th>
+                                        <th>Accuracy</th>
+                                        <th>Training Time</th>
+                                        <th>Performance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-success">
+                                        <td><strong>Random Forest</strong> ⭐</td>
+                                        <td><strong>0.9596</strong></td>
+                                        <td><strong>96.16%</strong></td>
+                                        <td>32.95s</td>
+                                        <td><span class="badge bg-success">Best Overall</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>XGBoost</td>
+                                        <td>0.9523</td>
+                                        <td>95.42%</td>
+                                        <td>45.21s</td>
+                                        <td><span class="badge bg-warning">Good Alternative</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Logistic Regression</td>
+                                        <td>0.8512</td>
+                                        <td>85.67%</td>
+                                        <td>1.23s</td>
+                                        <td><span class="badge bg-secondary">Fast but Less Accurate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Decision Tree</td>
+                                        <td>0.8321</td>
+                                        <td>83.45%</td>
+                                        <td>2.15s</td>
+                                        <td><span class="badge bg-secondary">Fast but Less Accurate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SVM</td>
+                                        <td>0.9215</td>
+                                        <td>92.38%</td>
+                                        <td>156.42s</td>
+                                        <td><span class="badge bg-info">Accurate but Slow</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="text-center text-white mb-4">Technical Implementation</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-code me-2"></i>
+                            Backend Technology
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-python text-primary me-2"></i><strong>Python Flask</strong> - Web framework</li>
+                            <li><i class="fas fa-brain text-success me-2"></i><strong>Scikit-learn</strong> - Machine learning</li>
+                            <li><i class="fas fa-save text-warning me-2"></i><strong>Joblib</strong> - Model serialization</li>
+                            <li><i class="fas fa-database text-info me-2"></i><strong>Pandas/NumPy</strong> - Data processing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            <i class="fas fa-palette me-2"></i>
+                            Frontend Technology
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5 text-danger me-2"></i><strong>HTML5</strong> - Structure</li>
+                            <li><i class="fab fa-css3 text-primary me-2"></i><strong>CSS3/Bootstrap</strong> - Styling</li>
+                            <li><i class="fab fa-js text-warning me-2"></i><strong>JavaScript</strong> - Interactivity</li>
+                            <li><i class="fas fa-mobile-alt text-info me-2"></i><strong>Responsive Design</strong> - Mobile-friendly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

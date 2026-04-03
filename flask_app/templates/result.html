@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Airline Passenger Satisfaction Predictor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Prediction Result Card -->
+                <div class="card prediction-result mb-4">
+                    <div class="card-header text-center py-4" style="background: var(--gradient); color: white;">
+                        <h2 class="mb-0">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            Prediction Result
+                        </h2>
+                        <p class="mb-0 mt-2">Analysis completed on {{ timestamp }}</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- Main Prediction -->
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <div class="mb-4">
+                                    {% if result.prediction == 'Satisfied' %}
+                                        <i class="fas fa-smile fa-5x text-success mb-3"></i>
+                                        <h3 class="text-success fw-bold">Passenger is SATISFIED</h3>
+                                    {% else %}
+                                        <i class="fas fa-frown fa-5x text-danger mb-3"></i>
+                                        <h3 class="text-danger fw-bold">Passenger is DISSATISFIED</h3>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Confidence Score -->
+                                <div class="mb-4">
+                                    <h5 class="text-muted mb-3">Prediction Confidence</h5>
+                                    <div class="confidence-meter mb-2">
+                                        <div class="confidence-fill" style="width: {{ (result.confidence * 100)|round(1) }}%"></div>
+                                    </div>
+                                    <p class="text-primary fw-bold mb-0">{{ (result.confidence * 100)|round(1) }}% Confidence</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Probability Breakdown -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-center mb-3">Probability Distribution</h5>
+                                <div class="row text-center">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card border-success">
+                                            <div class="card-body">
+                                                <h4 class="text-success">{{ (result.probabilities.satisfied * 100)|round(1) }}%</h4>
+                                                <p class="text-muted mb-0">Satisfied</p>
+                                                <div class="progress mt-2" style="height: 8px;">
+                                                    <div class="progress-bar bg-success" style="width: {{ (result.probabilities.satisfied * 100)|round(1) }}%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card border-danger">
+                                            <div class="card-body">
+                                                <h4 class="text-danger">{{ (result.probabilities.dissatisfied * 100)|round(1) }}%</h4>
+                                                <p class="text-muted mb-0">Dissatisfied</p>
+                                                <div class="progress mt-2" style="height: 8px;">
+                                                    <div class="progress-bar bg-danger" style="width: {{ (result.probabilities.dissatisfied * 100)|round(1) }}%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SHAP Explanations -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-center mb-3">
+                                    <i class="fas fa-key me-2"></i>
+                                    SHAP Feature Explanations
+                                </h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        {% for driver in key_drivers %}
+                                        <div class="feature-importance mb-3">
+                                            <div class="flex-grow-1">
+                                                <strong>{{ driver.feature }}</strong>
+                                                <small class="text-muted ms-2">SHAP value: {{ driver.shap_value|round(4) }}</small>
+                                                <span class="badge {% if driver.contribution == 'positive' %}bg-success{% else %}bg-danger{% endif %} ms-2">{{ driver.contribution }}</span>
+                                            </div>
+                                            <div class="importance-bar">
+                                                <div class="importance-fill" style="width: {{ (abs(driver.shap_value) * 200)|round(1) }}%"></div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actionable Recommendations -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-center mb-3">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    Actionable Recommendations
+                                </h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        {% if recommendations %}
+                                            {% for rec in recommendations %}
+                                            <div class="alert alert-info mb-2">
+                                                <i class="fas fa-arrow-right me-2"></i>{{ rec }}
+                                            </div>
+                                            {% endfor %}
+                                        {% else %}
+                                            <p class="text-muted">No specific recommendations available.</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Summary -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-center mb-3">
+                                    <i class="fas fa-list me-2"></i>
+                                    Input Summary
+                                </h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6 class="text-primary">Personal Information</h6>
+                                                <p class="mb-1"><strong>Gender:</strong> {{ input_data['Gender'] }}</p>
+                                                <p class="mb-1"><strong>Age:</strong> {{ input_data['Age'] }} years</p>
+                                                <p class="mb-1"><strong>Customer Type:</strong> {{ input_data['Customer Type'] }}</p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6 class="text-primary">Travel Details</h6>
+                                                <p class="mb-1"><strong>Type of Travel:</strong> {{ input_data['Type of Travel'] }}</p>
+                                                <p class="mb-1"><strong>Class:</strong> {{ input_data['Class'] }}</p>
+                                                <p class="mb-1"><strong>Flight Distance:</strong> {{ input_data['Flight Distance'] }} km</p>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <h6 class="text-primary">Service Ratings Summary</h6>
+                                                <div class="row">
+                                                    {% for key, value in input_data.items() %}
+                                                        {% if key in ['Inflight wifi service', 'Departure/Arrival time convenient', 'Ease of Online booking', 'Gate location', 'Food and drink', 'Online boarding', 'Seat comfort', 'Inflight entertainment', 'On-board service', 'Leg room service', 'Baggage handling', 'Checkin service', 'Inflight service', 'Cleanliness'] %}
+                                                            <div class="col-md-6 mb-2">
+                                                                <small class="text-muted">{{ key }}:</small>
+                                                                <span class="ms-2">
+                                                                    {% set rating = value|int if value and value|length > 0 else 0 %}
+                                                                    {% for i in range(5) %}
+                                                                        {% if i < rating %}
+                                                                            <i class="fas fa-star text-warning"></i>
+                                                                        {% else %}
+                                                                            <i class="far fa-star text-muted"></i>
+                                                                        {% endif %}
+                                                                    {% endfor %}
+                                                                </span>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <a href="/" class="btn btn-primary me-3">
+                                    <i class="fas fa-plus me-2"></i>Make Another Prediction
+                                </a>
+                                <a href="/features" class="btn btn-outline-primary">
+                                    <i class="fas fa-chart-bar me-2"></i>View Feature Analysis
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Information -->
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            About This Prediction
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Model Details</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-brain text-primary me-2"></i><strong>Algorithm:</strong> Random Forest</li>
+                                    <li><i class="fas fa-chart-line text-success me-2"></i><strong>Accuracy:</strong> 96.16%</li>
+                                    <li><i class="fas fa-target text-warning me-2"></i><strong>ROC-AUC:</strong> 0.9596</li>
+                                    <li><i class="fas fa-users text-info me-2"></i><strong>Training Data:</strong> 103,904 passengers</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>What This Means</h6>
+                                <p class="mb-2">This prediction is based on patterns learned from thousands of passenger responses. The model considers 23 different factors including service quality, flight details, and personal information.</p>
+                                <p class="mb-0"><strong>Key Insight:</strong> Service quality (especially cleanliness and onboard service) has the strongest influence on passenger satisfaction.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Animate confidence meter on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const confidenceFill = document.querySelector('.confidence-fill');
+    if (confidenceFill) {
+        const targetWidth = confidenceFill.style.width;
+        confidenceFill.style.width = '0%';
+        setTimeout(() => {
+            confidenceFill.style.width = targetWidth;
+        }, 500);
+    }
+
+    // Animate feature importance bars
+    const importanceBars = document.querySelectorAll('.importance-fill');
+    importanceBars.forEach((bar, index) => {
+        const targetWidth = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = targetWidth;
+        }, 500 + (index * 100));
+    });
+});
+</script>
+{% endblock %}
